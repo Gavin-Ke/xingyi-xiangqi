@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>星漪的星夜象棋</title>
+  <meta name="description" content="红方先行，来挑战星漪的星夜象棋残局～" />
+  <meta property="og:title" content="星漪的星夜象棋" />
+  <meta property="og:description" content="红方先行，来挑战星漪的星夜象棋残局～" />
+  <meta property="og:image" content="https://gavin-ke.github.io/xingyi-xiangqi/assets/witch-avatar.jpg" />
+  <link rel="icon" type="image/jpeg" href="assets/witch-avatar.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="desktop-bg"></div>
+
+  <!-- Desktop-only Douyin safe area preview toggle -->
+  <button id="btn-dy-preview" class="dy-preview-toggle" type="button" title="预览抖音信息流 UI 遮挡范围">
+    <span class="dot"></span> 抖音界面预览
+  </button>
+
+  <main class="phone-shell" id="phone-shell">
+    <!-- Animated starry sky backdrop -->
+    <canvas id="sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating poke-star container -->
+    <div id="poke-fx-layer" class="poke-fx-layer" aria-hidden="true"></div>
+
+    <!-- Safe-area foreground content -->
+    <div class="app-content">
+      <!-- Top Hero Header matching reference layout -->
+      <header class="hero-header">
+        <div class="hero-left">
+          <div class="hero-eyebrow">
+            <span class="moon-icon">✦</span>
+            <span>星夜象棋 · 残局</span>
+            <button id="btn-mute" class="icon-pill" type="button" aria-label="切换音效" title="切换音效">🔊</button>
+          </div>
+          <h1 class="hero-title">星漪的<br class="title-br" />星夜象棋</h1>
+          <p class="hero-subtitle" id="hero-subtitle">红方先行，试试破解这盘经典残局～</p>
+        </div>
+
+        <button id="witch-card" class="witch-card" type="button" aria-label="戳一戳星漪">
+          <img id="witch-card-img" src="assets/witch-card.jpg" alt="Q版星漪" draggable="false" />
+          <span class="witch-card-glow" aria-hidden="true"></span>
+          <span class="witch-poke-hint" id="witch-poke-hint">戳我</span>
+        </button>
+      </header>
+
+      <!-- Main frosted glass board card -->
+      <section class="game-card" id="game-card">
+        <!-- Opponent dialogue bar -->
+        <div class="dialog-row">
+          <button id="witch-avatar-btn" class="avatar-btn" type="button" aria-label="戳头像对话">
+            <img src="assets/witch-avatar.jpg" alt="星漪头像" draggable="false" />
+          </button>
+          <div class="dialog-body">
+            <div class="dialog-meta">
+              <span class="opponent-name"><i class="status-dot" id="turn-dot"></i>星漪 · 黑棋</span>
+              <div class="meta-right">
+                <button id="btn-chat-toggle" class="chat-toggle-pill" type="button" aria-expanded="false">💬 聊两句</button>
+                <span class="stage-pill" id="stage-pill">残局 1/5 · 星夜初见</span>
+              </div>
+            </div>
+            <button id="speech-bubble" class="speech-bubble" type="button" title="点击和星漪聊两句">
+              夜色正好，这盘残局我执黑守阵，你先走别手滑呀～
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating interactive chat bubble panel -->
+        <div id="chat-panel" class="chat-panel hidden" role="region" aria-label="与星漪气泡交流">
+          <div class="chat-panel-head">
+            <span class="chat-panel-title">✦ 与星漪聊天</span>
+            <button id="btn-chat-close" class="chat-close-btn" type="button" aria-label="收起聊天">✕</button>
+          </div>
+          <div id="chat-messages" class="chat-messages"></div>
+          <div id="chat-chips" class="chat-chips"></div>
+          <form id="chat-form" class="chat-form" autocomplete="off">
+            <input id="chat-input" class="chat-input" type="text" maxlength="40" placeholder="想跟星漪说什么…" />
+            <button id="btn-chat-send" class="chat-send-btn" type="submit">发送</button>
+          </form>
+        </div>
+
+        <!-- Contextual skill strip (hidden until a surprise counter-skill unlocks) -->
+        <div class="context-bar hidden" id="context-bar">
+          <button id="btn-skill" class="skill-btn hidden" type="button"></button>
+        </div>
+
+        <!-- Xiangqi Board Wrapper -->
+        <div class="board-wrap" id="board-wrap">
+          <canvas id="board-canvas" class="board-canvas"></canvas>
+          <div id="stamp-overlay" class="stamp-overlay" aria-hidden="true"></div>
+          <div id="mini-toast" class="mini-toast" aria-hidden="true"></div>
+        </div>
+
+        <!-- Bottom 4 Action Buttons matching reference layout -->
+        <div class="action-row">
+          <button id="btn-hint" class="action-btn" type="button">提示</button>
+          <button id="btn-undo" class="action-btn" type="button">悔棋 (2)</button>
+          <button id="btn-restart" class="action-btn" type="button">重开</button>
+          <button id="btn-stages" class="action-btn primary" type="button">残局选关</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Simulated Douyin UI overlay (toggled on desktop only) -->
+    <div class="dy-mock-overlay hidden" id="dy-mock-overlay" aria-hidden="true">
+      <div class="dy-right-rail">
+        <div class="dy-avatar-mock">
+          <img src="assets/witch-avatar.jpg" alt="" />
+          <span class="dy-plus">+</span>
+        </div>
+        <div class="dy-icon-mock"><span>♥</span><small>2519</small></div>
+        <div class="dy-icon-mock"><span>💬</span><small>758</small></div>
+        <div class="dy-icon-mock"><span>★</span><small>783</small></div>
+        <div class="dy-icon-mock"><span>↪</span><small>1468</small></div>
+      </div>
+      <div class="dy-bottom-mock">
+        <div class="dy-author">@星漪今天下棋了吗 · 刚刚</div>
+        <div class="dy-caption">来挑战星漪的星夜象棋残局，评论区晒战绩～</div>
+        <div class="dy-input-mock">发条评论，和大家一起讨论</div>
+      </div>
+    </div>
+
+    <!-- Forced Undo-Begging Modal (星漪申请悔棋) -->
+    <div class="modal-backdrop hidden" id="beg-undo-modal" role="dialog" aria-modal="true" aria-label="星漪申请悔棋">
+      <div class="modal-panel beg-panel" id="beg-panel">
+        <div class="result-portrait beg-portrait">
+          <img src="assets/witch-avatar.jpg" alt="星漪" />
+          <span class="result-badge beg-badge">急！</span>
+        </div>
+        <h2 class="result-title">星漪 申请悔棋</h2>
+        <p class="result-dialogue beg-dialogue" id="beg-dialogue">等等等等！！刚才我走神手滑了不算！能不能让我悔一步呀？就这一次，求求你啦 🥺</p>
+        <div class="beg-actions" id="beg-actions">
+          <button id="btn-beg-accept" class="action-btn primary beg-accept-btn" type="button">同意</button>
+          <button id="btn-beg-reject" class="action-btn beg-reject-btn" type="button">不同意</button>
+          <button id="beg-hole" class="beg-hole hidden" type="button">「不同意」已被星漪扣走</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage Selector Modal -->
+    <div class="modal-backdrop hidden" id="stage-modal" role="dialog" aria-modal="true" aria-label="残局选关">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <h2>残局选关</h2>
+            <p class="modal-sub" id="progress-text">已破关 0 / 5 局星夜残局</p>
+          </div>
+          <button class="modal-close" id="btn-close-stage-modal" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="stage-list" id="stage-list"></div>
+      </div>
+    </div>
+
+    <!-- Win / Lose Result Modal -->
+    <div class="modal-backdrop hidden" id="result-modal" role="dialog" aria-modal="true" aria-label="对局结算">
+      <div class="modal-panel result-panel">
+        <div class="result-portrait">
+          <img src="assets/witch-avatar.jpg" alt="星漪" />
+          <span class="result-badge" id="result-badge">胜利</span>
+        </div>
+        <h2 class="result-title" id="result-title">破局成功！</h2>
+        <div class="result-rank" id="result-rank">获得称号：九宫格保安队长</div>
+        <p class="result-dialogue" id="result-dialogue"></p>
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-label">本局步数</span>
+            <strong id="stat-moves">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">破关进度</span>
+            <strong id="stat-cleared">0/5</strong>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-result-retry" class="action-btn" type="button">再玩一次</button>
+          <button id="btn-result-next" class="action-btn primary" type="button">下一关 →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="xiangqi.js"></script>
+  <script src="stages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
