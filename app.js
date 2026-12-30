@@ -709,7 +709,7 @@
         busy = false;
         var resCheck = E.getGameResult(state);
         if (resCheck.over) {
-          if (resCheck.winner === 'r' && !beggedUndoUsed) openBegUndoModal();
+          if (resCheck.winner === 'r' && !beggedUndoUsed && !currentStage.isFreePlay) openBegUndoModal();
           else showResult(resCheck.winner, resCheck.reason);
         }
         return;
@@ -790,7 +790,7 @@
       if (result.captured && result.captured.type === 'K' && !(result.captured.flags && result.captured.flags.isDecoy)) {
         busy = false;
         spawnMagicBurst(toX, toY, '#ffe39b');
-        if (isPlayer && !beggedUndoUsed) {
+        if (isPlayer && !beggedUndoUsed && !currentStage.isFreePlay) {
           openBegUndoModal();
         } else {
           showResult(isPlayer ? 'r' : 'b', 'capture');
@@ -808,7 +808,7 @@
           var postRes = E.getGameResult(state);
           if (postRes.over) {
             busy = false;
-            if (postRes.winner === 'r' && !beggedUndoUsed) openBegUndoModal();
+            if (postRes.winner === 'r' && !beggedUndoUsed && !currentStage.isFreePlay) openBegUndoModal();
             else showResult(postRes.winner, postRes.reason);
             return;
           }
@@ -823,7 +823,7 @@
       var endRes = E.getGameResult(state);
       if (endRes.over) {
         busy = false;
-        if (endRes.winner === 'r' && !beggedUndoUsed) {
+        if (endRes.winner === 'r' && !beggedUndoUsed && !currentStage.isFreePlay) {
           openBegUndoModal();
         } else {
           showResult(endRes.winner, endRes.reason);

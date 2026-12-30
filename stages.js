@@ -461,30 +461,28 @@
       isFreePlay: true,
       badge: '完整棋局 · 星夜对弈',
       title: '完整棋局 · 自由对弈',
-      subtitle: '标准 32 子完整象棋，与星漪畅快对弈。',
+      subtitle: '标准 32 子纯正统象棋，不用魔法，堂堂正正切磋。',
       winTitle: '星夜大棋王',
-      winDialogue: '完整棋局都能赢星漪，太强啦！要不要再开一盘？',
-      winAfterBegDialogue: '呜…明明已经求过一次悔棋了，还是赢不了你～',
-      loseDialogue: '嘿嘿，全盘对弈我可是很认真的！再来战过～',
-      openingDialogue: '想来盘完整的 32 子棋局吗？好呀，红方先手请～',
+      winDialogue: '完整棋局赢了星漪，太强啦！不愧是你，要不要再开一盘？',
+      winAfterBegDialogue: '完整棋局赢了星漪，太强啦！不愧是你，要不要再开一盘？',
+      loseDialogue: '嘿嘿，全盘正统对弈我可是很认真的！再来战过～',
+      openingDialogue: '完整棋局星漪保证不用任何魔法，咱们堂堂正正下一盘纯象棋！红方先手请～',
       preTwistPokeLines: [
         '完整棋局慢慢下，星漪随时奉陪！',
         '32 个棋子摆得整整齐齐，今晚肯定很有趣～',
         '饿了没？下完这局记得去吃点夜宵哦！'
       ],
       postTwistPokeLines: [
-        '咳咳…刚才那招是星夜限定秘技，只用这一次！',
-        '后面我就老老实实下啦，继续继续～',
-        '能从刚才那波接住，你棋力真不错嘛！'
+        '完整棋局绝不用魔法，咱们凭真本事分胜负！',
+        '慢慢思考，不急不急，星漪随时奉陪～',
+        '这盘棋下得真过瘾，继续继续！'
       ],
       createPieces: function () {
         return E.createStandardPieces();
       },
       twistTrigger: 'onCheckFreePlay',
-      applyTwist: function (state) {
-        var pool = [triggerEscapePalace, triggerPawnToRook, triggerFrozenRiverAndStar];
-        var pick = pool[Math.floor(Math.random() * pool.length)];
-        return pick(state);
+      applyTwist: function () {
+        return null;
       }
     }
   ];
