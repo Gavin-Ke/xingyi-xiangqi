@@ -1259,47 +1259,93 @@
       });
     }
 
-    ctx.fillStyle = 'rgba(32, 18, 6, 0.34)';
+    var isSel = p.id === selectedId;
+    var thickness = Math.max(2.6, radius * 0.16);
+    var liftY = isSel ? -2.8 : 0;
+
+    // Soft cast shadow on wooden board
+    ctx.fillStyle = isSel ? 'rgba(26, 12, 2, 0.42)' : 'rgba(30, 14, 4, 0.36)';
     ctx.beginPath();
-    ctx.arc(1.5, 3, radius, 0, Math.PI * 2);
+    ctx.ellipse(1.5, thickness + (isSel ? 4.2 : 2.2), radius * 1.01, radius * 0.96, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    var rimGrad = ctx.createLinearGradient(-radius, -radius, radius, radius);
-    if (p.side === 'r') {
-      rimGrad.addColorStop(0, '#fff7e8');
-      rimGrad.addColorStop(1, '#dfc092');
-    } else {
-      rimGrad.addColorStop(0, '#36466d');
-      rimGrad.addColorStop(1, '#121b33');
+    if (liftY !== 0) {
+      ctx.translate(0, liftY);
     }
-    ctx.fillStyle = rimGrad;
+
+    // 3D cylindrical bottom thickness edge
+    var sideGrad = ctx.createLinearGradient(-radius, 0, radius, 0);
+    if (p.side === 'r') {
+      sideGrad.addColorStop(0, '#c08e52');
+      sideGrad.addColorStop(0.5, '#8c5a29');
+      sideGrad.addColorStop(1, '#6b3e17');
+    } else {
+      sideGrad.addColorStop(0, '#99876d');
+      sideGrad.addColorStop(0.5, '#5c4e3b');
+      sideGrad.addColorStop(1, '#443828');
+    }
+    ctx.fillStyle = sideGrad;
+    ctx.beginPath();
+    ctx.arc(0, thickness, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Top wooden face with warm radial highlight
+    var topGrad = ctx.createRadialGradient(-radius * 0.28, -radius * 0.36, radius * 0.08, 0, 0, radius * 1.08);
+    if (p.side === 'r') {
+      topGrad.addColorStop(0, '#fffaf0');
+      topGrad.addColorStop(0.55, '#f6e4c1');
+      topGrad.addColorStop(1, '#dcba84');
+    } else {
+      topGrad.addColorStop(0, '#f8f2e4');
+      topGrad.addColorStop(0.54, '#e5d8bf');
+      topGrad.addColorStop(1, '#c2b092');
+    }
+    ctx.fillStyle = topGrad;
     ctx.beginPath();
     ctx.arc(0, 0, radius, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = p.side === 'r' ? '#b37e47' : '#e8c468';
-    ctx.lineWidth = 1.4;
+    // Crisp outer rim
+    ctx.strokeStyle = p.side === 'r' ? '#b5844c' : '#8a785e';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // Carved specular highlight arc along top-left edge
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.91, Math.PI * 1.08, Math.PI * 1.88);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // Carved concentric inner rings
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.81, 0, Math.PI * 2);
+    ctx.strokeStyle = p.side === 'r' ? 'rgba(184, 20, 20, 0.76)' : 'rgba(21, 30, 43, 0.72)';
+    ctx.lineWidth = 1.45;
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.8, 0, Math.PI * 2);
-    ctx.strokeStyle = p.side === 'r' ? 'rgba(185, 28, 28, 0.72)' : 'rgba(255, 226, 150, 0.78)';
-    ctx.lineWidth = 1.25;
+    ctx.arc(0, 0, radius * 0.75, 0, Math.PI * 2);
+    ctx.strokeStyle = p.side === 'r' ? 'rgba(184, 20, 20, 0.25)' : 'rgba(21, 30, 43, 0.22)';
+    ctx.lineWidth = 0.8;
     ctx.stroke();
 
-    if (p.id === selectedId) {
+    if (isSel) {
       ctx.beginPath();
-      ctx.arc(0, 0, radius + 3, 0, Math.PI * 2);
-      ctx.strokeStyle = '#ffdf78';
+      ctx.arc(0, 0, radius + 3.2, 0, Math.PI * 2);
+      ctx.strokeStyle = '#fde047';
       ctx.lineWidth = 2.6;
       ctx.stroke();
     }
 
-    ctx.fillStyle = p.side === 'r' ? '#b91c1c' : '#f8f2dd';
-    ctx.font = '900 ' + Math.round(radius * 1.04) + 'px "KaiTi", "STKaiti", "Songti SC", "Microsoft YaHei", serif';
+    // Embossed carved calligraphy character
+    ctx.font = '900 ' + Math.round(radius * 1.06) + 'px "KaiTi", "STKaiti", "Songti SC", "Microsoft YaHei", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(E.getLabel(p), 0, 1);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.fillText(E.getLabel(p), 0, 1.9);
+    ctx.fillStyle = p.side === 'r' ? '#b81414' : '#151e2b';
+    ctx.fillText(E.getLabel(p), 0, 0.8);
 
     if (flags.escapedPalace && p.side === 'b') {
       ctx.save();
