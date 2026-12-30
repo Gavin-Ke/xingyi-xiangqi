@@ -695,6 +695,10 @@
   }
 
   function scheduleAiTurn() {
+    if (aiTimer) {
+      clearTimeout(aiTimer);
+      aiTimer = null;
+    }
     if (gameOver || state.turn !== 'b') return;
     busy = true;
     updateTurnIndicator();
@@ -812,10 +816,10 @@
             else showResult(postRes.winner, postRes.reason);
             return;
           }
+          state.turn = 'r';
           busy = false;
-          aiTimer = setTimeout(function () {
-            scheduleAiTurn();
-          }, 720);
+          updateTurnIndicator();
+          requestRedraw();
           return;
         }
       }
