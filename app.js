@@ -704,7 +704,7 @@
         busy = false;
         return;
       }
-      var move = E.findBestMove(state, 'b', 2, 190);
+      var move = E.findBestMove(state, 'b', 3, 260);
       if (!move) {
         busy = false;
         var resCheck = E.getGameResult(state);
@@ -890,12 +890,12 @@
       selectedId = clicked.id;
       legalMoves = E.getLegalMovesForPiece(state, clicked.id);
       if (clicked.type === 'H' && legalMoves.length === 0 && !(clicked.flags && clicked.flags.winged)) {
-        showToast('马腿被四周蹩死啦，一步都动不了！', 1900);
+        showToast('这匹红马暂时动不了', 1900);
       }
       AudioFX.playMove();
       requestRedraw();
     } else if (clicked && clicked.type === 'STAR') {
-      showToast('✨ 神秘星石：吃不掉，但能当炮架！', 2000);
+      showToast('✨ 坚硬的星夜陨石，纹丝不动', 2000);
       spawnMagicBurst(sq.x, sq.y, '#9ec5ff');
       AudioFX.playPoke();
     } else {
@@ -915,7 +915,7 @@
 
     if (currentStage.getPokeClue && twistTriggered) {
       var clue = currentStage.getPokeClue(state);
-      if (clue && Math.random() < 0.72) {
+      if (clue && Math.random() < 0.35) {
         setDialogue(clue);
         pushChat('witch', clue);
         return;
@@ -939,13 +939,8 @@
     selectedId = mv.pieceId;
     legalMoves = E.getLegalMovesForPiece(state, mv.pieceId);
     AudioFX.playPoke();
-    if (mv.usedStarScreen) {
-      setDialogue('笨蛋！试试把「炮」对着星星开火呀～（小声）');
-    } else if (mv.flyingGeneral) {
-      setDialogue('咦？两只老将照面了…快点它！！');
-    } else {
-      showToast('已标出推荐走法', 1500);
-    }
+    setDialogue('好吧，悄悄帮你标一步～');
+    showToast('已标出推荐走法', 1500);
     requestRedraw();
   }
 

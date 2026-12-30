@@ -597,7 +597,7 @@
         score = -negamax(res.state, Math.max(0, d - 1), -Infinity, Infinity, enemySide(s), deadline);
       }
       // tiny jitter only on near-ties so AI feels lively
-      if (score > bestScore + 1 || (Math.abs(score - bestScore) <= 1 && Math.random() < 0.25)) {
+      if (score > bestScore + 1 || (Math.abs(score - bestScore) <= 1 && Math.random() < 0.1)) {
         bestScore = score;
         bestMove = m;
       }

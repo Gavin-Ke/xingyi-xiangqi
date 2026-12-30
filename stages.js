@@ -107,7 +107,7 @@
     return {
       type: 'freeze',
       stamp: '河面结冰！',
-      dialogue: '哎呀起霜啦，河面冻得滑溜溜！顺便放颗星星挡路…等等，你那门炮怎么瞄着它？',
+      dialogue: '哎呀起霜啦，河面一下子冻得滑溜溜！顺便放颗星石镇镇场子，嘻嘻～',
       fxCoords: fx,
       highlightPieceId: starId
     };
@@ -152,7 +152,7 @@
     return {
       type: 'clones',
       stamp: '真假老将！',
-      dialogue: '砰砰砰！现在有三个老将咯，猜猜哪个才是真身？放心，假的一碰就碎不亏步数～',
+      dialogue: '砰砰砰！镜花水月，虚实难辨～这回猜猜看哪一个才是真的吧！',
       fxCoords: fx,
       highlightPieceId: null
     };
@@ -188,7 +188,7 @@
     return {
       type: 'chaos',
       stamp: '星夜乱斗！',
-      dialogue: '嘘～给你的车施了个缩小术，顺便带老将来河边吹吹风！…诶？你家老帅怎么亮起来了！',
+      dialogue: '嘘～给你的车施了个缩小术，顺便带老将来河边吹吹风！嘻嘻～',
       fxCoords: fx,
       highlightPieceId: bk ? bk.id : null,
       unlockSkill: 'charge'
@@ -200,7 +200,7 @@
       id: 'stage-1',
       index: 1,
       badge: '残局 1/5 · 星夜初见',
-      title: '星夜初见 · 双车破阵',
+      title: '星夜初见 · 车马炮破阵',
       subtitle: '红方先行，试试破解这盘经典残局～',
       winTitle: '九宫格保安队长',
       winDialogue: '呜呜呜！明明都翻出来躲好了还是被你抓到，算你厉害！',
@@ -209,12 +209,12 @@
       openingDialogue: '夜色正好，这盘残局我执黑守阵，你先走别手滑呀～',
       preTwistPokeLines: [
         '别戳我帽子啦！上面的小星星掉下来算你的～',
-        '提示：试试把「车」拉到底线，或者「炮」挪到中间看看？',
+        '别发呆啦，你先走嘛～',
         '我下棋很规矩的，真的，你先走嘛～'
       ],
       postTwistPokeLines: [
         '别瞪我呀，老将本来就爱散步嘛～',
-        '追不上吧？试试双车封路看看能不能围住它！',
+        '追不上吧？略略略～',
         '好啦好啦，不准笑我的迷你小帽子！'
       ],
       createPieces: function () {
@@ -222,11 +222,17 @@
           E.makePiece('b', 'K', 4, 0),
           E.makePiece('b', 'A', 3, 1),
           E.makePiece('b', 'A', 5, 1),
-          E.makePiece('b', 'P', 4, 3),
+          E.makePiece('b', 'E', 2, 0),
+          E.makePiece('b', 'E', 6, 2),
+          E.makePiece('b', 'R', 8, 2),
+          E.makePiece('b', 'H', 6, 3),
+          E.makePiece('b', 'P', 3, 7),
           E.makePiece('r', 'K', 4, 9),
-          E.makePiece('r', 'R', 1, 2),
-          E.makePiece('r', 'R', 7, 1),
-          E.makePiece('r', 'C', 2, 5)
+          E.makePiece('r', 'A', 3, 9),
+          E.makePiece('r', 'R', 1, 3),
+          E.makePiece('r', 'C', 2, 6),
+          E.makePiece('r', 'H', 7, 4),
+          E.makePiece('r', 'P', 4, 4)
         ];
       },
       twistTrigger: 'onCheck',
@@ -237,26 +243,26 @@
       index: 2,
       badge: '残局 2/5 · 轻舟过河',
       title: '轻舟过河 · 困马突围',
-      subtitle: '红马四面被围，看看如何打开突破口～',
+      subtitle: '红方先行，看看如何打开突破口～',
       winTitle: '空中马术大师',
       winDialogue: '可恶！给马装翅膀这么帅的招数居然被你学去了！',
       winAfterBegDialogue: '好啦好啦不扣按钮了，你赢你赢！下次我一定赢回来！',
-      loseDialogue: '嘿嘿，我的黑车挺猛吧！下回记得看看下面的新按钮～',
-      openingDialogue: '哎呀，你的小红马好像被我围住动不了啦～先走一步试试吧！',
+      loseDialogue: '嘿嘿，我的黑车挺猛吧！要不要再来一局？',
+      openingDialogue: '这局阵型挺有意思吧？红方先走，请落子～',
       preTwistPokeLines: [
-        '点一下你的红马看看，是不是四条腿都被蹩住啦？',
-        '先走别的子试试嘛，说不定有转机呢～',
+        '别戳我啦，先走一步看看嘛～',
+        '说不定局势会有意想不到的变化呢。',
         '盯着我的小卒干嘛，它只是个普通站岗兵嘛。'
       ],
       postTwistPokeLines: [
-        '小红马不是被蹩死腿了嘛？快点下面给它装翅膀飞出去！',
         '哎呀，小卒升职了我也没办法，它太努力啦～',
-        '装上翅膀就不怕蹩马腿啦，直接飞进去将军！'
+        '这下该你头疼咯，哼哼！',
+        '别光顾着看棋盘，仔细想想怎么应对呀～'
       ],
       skills: {
         wings: {
           label: '✨ 给红马装上翅膀',
-          doneLabel: '🪽 红马已展翅（无视蹩马腿）',
+          doneLabel: '🪽 红马已展翅',
           stamp: '飞马登场！',
           dialogue: '喂！！谁准你借我的星光魔法给马装翅膀的啊！',
           apply: function (state) {
@@ -274,14 +280,20 @@
           E.makePiece('b', 'A', 3, 0),
           E.makePiece('b', 'A', 5, 2),
           E.makePiece('b', 'E', 2, 0),
+          E.makePiece('b', 'E', 6, 0),
+          E.makePiece('b', 'R', 8, 1),
+          E.makePiece('b', 'H', 2, 2),
           E.makePiece('b', 'P', 4, 3),
           E.makePiece('b', 'P', 6, 3),
           E.makePiece('b', 'P', 5, 4),
           E.makePiece('b', 'P', 2, 4),
+          E.makePiece('b', 'P', 4, 7),
           E.makePiece('r', 'K', 4, 9),
-          E.makePiece('r', 'R', 1, 2),
+          E.makePiece('r', 'A', 5, 9),
+          E.makePiece('r', 'R', 0, 4),
           E.makePiece('r', 'H', 5, 3),
-          E.makePiece('r', 'P', 3, 3)
+          E.makePiece('r', 'C', 7, 7),
+          E.makePiece('r', 'P', 3, 4)
         ];
       },
       twistTrigger: 'afterRedMove1',
@@ -305,22 +317,29 @@
         '星夜下下棋，感觉好浪漫呀～'
       ],
       postTwistPokeLines: [
-        '嘘…那颗星星谁也推不动，但好像挺适合当什么？',
-        '隔山打牛嘛，星星当然也算一座小山啦（我才没说漏嘴）！',
-        '红车一过结霜的河面就会一路滑到底哦，小心点～'
+        '哼哼，这颗星石看着亮晶晶的，挺好看吧？',
+        '河面好像变凉了哦，走棋小心别脚滑～',
+        '我才不会告诉你那颗星星有什么用呢！'
       ],
       createPieces: function () {
         return [
           E.makePiece('b', 'K', 5, 0),
           E.makePiece('b', 'A', 4, 1),
-          E.makePiece('b', 'C', 6, 2),
-          E.makePiece('b', 'R', 0, 0),
-          E.makePiece('b', 'P', 3, 3),
+          E.makePiece('b', 'A', 3, 0),
+          E.makePiece('b', 'E', 2, 0),
+          E.makePiece('b', 'E', 7, 2),
+          E.makePiece('b', 'R', 0, 2),
+          E.makePiece('b', 'R', 8, 4),
+          E.makePiece('b', 'C', 6, 3),
+          E.makePiece('b', 'H', 3, 2),
+          E.makePiece('b', 'P', 3, 7),
           E.makePiece('r', 'K', 4, 9),
+          E.makePiece('r', 'A', 3, 9),
+          E.makePiece('r', 'E', 6, 9),
           E.makePiece('r', 'R', 3, 6),
           E.makePiece('r', 'C', 5, 7),
-          E.makePiece('r', 'C', 1, 8),
-          E.makePiece('r', 'P', 4, 3)
+          E.makePiece('r', 'C', 1, 7),
+          E.makePiece('r', 'P', 4, 4)
         ];
       },
       twistTrigger: 'afterRedMove1',
@@ -343,27 +362,32 @@
         '镜花水月…这名字是不是听起来超酷？'
       ],
       postTwistPokeLines: [
-        '偷偷告诉你，真正的那个有时候会紧张得冒小汗珠！',
-        '打中假的也不亏回合，还能免费再走一步哦！',
-        '别再戳啦，再戳星漪真的要说漏嘴了！'
+        '猜猜看呀，哪个才是真正的我呢？',
+        '嘿嘿，眼神够好的话，说不定能看出端倪哦～',
+        '别再戳啦，再戳星漪也不会剧透的！'
       ],
       getPokeClue: function (state) {
         var decoys = state.pieces.filter(function (p) { return p.side === 'b' && p.type === 'K' && p.flags && p.flags.isDecoy; });
         if (decoys.length === 0) return null;
-        var d = decoys[Math.floor(Math.random() * decoys.length)];
-        var colNames = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
-        return '（小声）从左数第 ' + (d.x + 1) + ' 列（' + colNames[d.x] + '路）那个是假的！别说是我漏的题！';
+        return '嘘…仔细看，里面好像有谁不太淡定？';
       },
       createPieces: function () {
         return [
           E.makePiece('b', 'K', 4, 0),
           E.makePiece('b', 'A', 3, 1),
+          E.makePiece('b', 'A', 5, 1),
+          E.makePiece('b', 'E', 2, 2),
           E.makePiece('b', 'E', 6, 2),
-          E.makePiece('b', 'H', 2, 2),
+          E.makePiece('b', 'R', 8, 2),
+          E.makePiece('b', 'C', 1, 6),
+          E.makePiece('b', 'H', 3, 3),
+          E.makePiece('b', 'P', 5, 7),
           E.makePiece('r', 'K', 4, 9),
-          E.makePiece('r', 'R', 1, 1),
-          E.makePiece('r', 'C', 4, 6),
-          E.makePiece('r', 'H', 6, 4)
+          E.makePiece('r', 'A', 4, 8),
+          E.makePiece('r', 'R', 1, 3),
+          E.makePiece('r', 'C', 4, 7),
+          E.makePiece('r', 'H', 6, 5),
+          E.makePiece('r', 'P', 2, 4)
         ];
       },
       twistTrigger: 'afterRedMove1',
@@ -387,13 +411,13 @@
       ],
       postTwistPokeLines: [
         '呜…好像不小心把你家老帅惹生气了！',
-        '快点红帅或者下面发光的按钮，让老帅亲自上阵吧！',
+        '认真看看棋盘上有什么变化吧～',
         '打赢这一局，五关就全部通关啦！'
       ],
       skills: {
         charge: {
           label: '🔥 老帅御驾亲征！',
-          doneLabel: '👑 红帅已出宫（全图横行）',
+          doneLabel: '👑 红帅已出宫',
           stamp: '御驾亲征！',
           dialogue: '哇啊啊啊！你家老帅真的翻墙冲出来了！别过来呀救命！！',
           apply: function (state) {
@@ -410,14 +434,22 @@
           E.makePiece('b', 'K', 4, 0),
           E.makePiece('b', 'A', 3, 0),
           E.makePiece('b', 'A', 5, 0),
-          E.makePiece('b', 'R', 7, 1),
-          E.makePiece('b', 'C', 2, 2),
-          E.makePiece('b', 'H', 6, 2),
+          E.makePiece('b', 'E', 2, 2),
+          E.makePiece('b', 'E', 6, 2),
+          E.makePiece('b', 'R', 7, 2),
+          E.makePiece('b', 'R', 1, 3),
+          E.makePiece('b', 'C', 2, 6),
+          E.makePiece('b', 'H', 6, 3),
+          E.makePiece('b', 'P', 4, 6),
           E.makePiece('r', 'K', 4, 9),
-          E.makePiece('r', 'R', 0, 2),
-          E.makePiece('r', 'R', 8, 3),
-          E.makePiece('r', 'H', 3, 4),
-          E.makePiece('r', 'C', 4, 6)
+          E.makePiece('r', 'A', 3, 9),
+          E.makePiece('r', 'A', 5, 9),
+          E.makePiece('r', 'E', 2, 9),
+          E.makePiece('r', 'R', 0, 4),
+          E.makePiece('r', 'R', 8, 4),
+          E.makePiece('r', 'H', 3, 5),
+          E.makePiece('r', 'C', 5, 7),
+          E.makePiece('r', 'P', 6, 4)
         ];
       },
       twistTrigger: 'onCheckOrMove1',
@@ -511,17 +543,17 @@
       return '车马炮配合得好确实厉害，加油哟～';
     }
     if (/冰|霜|滑|星星|炮架/.test(text)) {
-      if (twisted) return '呜…早知道不放那颗星星了，差点搬起石头砸自己脚！';
+      if (twisted) return '哼哼，自己研究去嘛，我才不剧透呢！';
       return '夜晚起风确实容易凉，咱们专心下棋吧～';
     }
     if (/分身|真的|假的|汗|影子/.test(text)) {
-      if (twisted) return '哼，仔细看谁在发抖冒冷汗？…才不会告诉你！';
+      if (twisted) return '别想套我话！眼睛瞪大自己看咯～';
       return '别东张西望啦，专心盯好棋盘哦！';
     }
 
     // Asking for hint / difficulty
     if (/提示|怎么走|难|赢不了|帮|教/.test(text)) {
-      return '点棋盘左下角「提示」按钮呀，我会悄悄给你指条明路～';
+      return '真的想不出来的话，可以点左下角「提示」哦，不过先自己试试更有意思嘛！';
     }
 
     // Threats / surrender / anger
